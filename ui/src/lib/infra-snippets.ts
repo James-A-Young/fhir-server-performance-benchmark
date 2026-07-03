@@ -176,7 +176,7 @@ export function loadInfraSnippets(): Record<string, NodeInfo> {
         "Synanetics Interweave Connect (synfhir-store) running on Node.js/Moleculer with a PostgreSQL backend.",
       snippets: [
         compose("interweave"),
-        fileSnippet("infra/interweave/.env", "conf"),
+        fileSnippet("infra/interweave/config.env", "conf"),
       ],
     },
     microsoft: {

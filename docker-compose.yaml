@@ -203,7 +203,7 @@ services:
       SERVICEDIR: services
       SERVICES: "**/*.service.js"
     env_file:
-      - ./infra/interweave/.env
+      - ./infra/interweave/config.env
     ports:
       - "13110:8300"
 
