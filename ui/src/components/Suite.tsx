@@ -22,6 +22,7 @@ function calculateAverageMetrics(testCase: any) {
       aidbox: Math.round(testCase.data.reduce((sum: number, dp: any) => sum + dp.aidbox, 0) / testCase.data.length),
       medplum: Math.round(testCase.data.reduce((sum: number, dp: any) => sum + dp.medplum, 0) / testCase.data.length),
       hapi: Math.round(testCase.data.reduce((sum: number, dp: any) => sum + dp.hapi, 0) / testCase.data.length),
+      interweave: Math.round(testCase.data.reduce((sum: number, dp: any) => sum + dp.interweave, 0) / testCase.data.length),
       microsoft: Math.round(testCase.data.reduce((sum: number, dp: any) => sum + dp.microsoft, 0) / testCase.data.length)
     }]
   }
@@ -40,7 +41,7 @@ export function Suite({ suite }: { suite: BenchmarkSuite }) {
 
   // Check if all servers return 0 in the result data
   const hasValidData = suite.result?.data?.some((dataPoint: any) => 
-    dataPoint.aidbox !== 0 || dataPoint.medplum !== 0 || dataPoint.hapi !== 0 || dataPoint.microsoft !== 0
+    dataPoint.aidbox !== 0 || dataPoint.medplum !== 0 || dataPoint.hapi !== 0 || dataPoint.interweave !== 0 || dataPoint.microsoft !== 0
   );
 
   // Don't render if all values are 0

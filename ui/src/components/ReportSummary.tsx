@@ -18,6 +18,7 @@ const serverIcons = {
   aidbox: `${basePath}/images/aidbox.svg`,
   medplum: `${basePath}/images/medplum.svg`,
   hapi: `${basePath}/images/hapi.png`,
+  interweave: `${basePath}/images/interweave.svg`,
   microsoft: `${basePath}/images/microsoft.svg`
 }
 
@@ -26,6 +27,7 @@ function calculateServerStats(suites: BenchmarkSuite[]) {
     aidbox: { wins: 0, avgRps: 0 },
     medplum: { wins: 0, avgRps: 0 },
     hapi: { wins: 0, avgRps: 0 },
+    interweave: { wins: 0, avgRps: 0 },
     microsoft: { wins: 0, avgRps: 0 }
   }
 
@@ -33,6 +35,7 @@ function calculateServerStats(suites: BenchmarkSuite[]) {
     aidbox: 0,
     medplum: 0,
     hapi: 0,
+    interweave: 0,
     microsoft: 0
   }
 
@@ -45,6 +48,7 @@ function calculateServerStats(suites: BenchmarkSuite[]) {
         aidbox: testCase.data.reduce((sum: number, dp: any) => sum + dp.aidbox, 0) / testCase.data.length,
         medplum: testCase.data.reduce((sum: number, dp: any) => sum + dp.medplum, 0) / testCase.data.length,
         hapi: testCase.data.reduce((sum: number, dp: any) => sum + dp.hapi, 0) / testCase.data.length,
+        interweave: testCase.data.reduce((sum: number, dp: any) => sum + dp.interweave, 0) / testCase.data.length,
         microsoft: testCase.data.reduce((sum: number, dp: any) => sum + dp.microsoft, 0) / testCase.data.length
       }
 

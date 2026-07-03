@@ -173,9 +173,13 @@ function validateBenchmarkDataPoint(dataPoint: any, suiteIndex: number, dataInde
     throw new Error(`Invalid data point ${dataIndex} in suite ${suiteIndex}: hapi must be a number`);
   }
 
-  // microsoft was added after the first reports were snapshotted; treat it as
-  // optional and default to 0 so historical SNAPSHOT_*.json (which predate it)
-  // still parse. When present it must still be a number.
+  // interweave/microsoft were added after the first reports were snapshotted;
+  // treat them as optional and default to 0 so historical SNAPSHOT_*.json
+  // still parse. When present they must still be numbers.
+  if ('interweave' in dataPoint && typeof dataPoint.interweave !== 'number') {
+    throw new Error(`Invalid data point ${dataIndex} in suite ${suiteIndex}: interweave must be a number`);
+  }
+
   if ('microsoft' in dataPoint && typeof dataPoint.microsoft !== 'number') {
     throw new Error(`Invalid data point ${dataIndex} in suite ${suiteIndex}: microsoft must be a number`);
   }
@@ -185,6 +189,7 @@ function validateBenchmarkDataPoint(dataPoint: any, suiteIndex: number, dataInde
     aidbox: dataPoint.aidbox,
     medplum: dataPoint.medplum,
     hapi: dataPoint.hapi,
+    interweave: dataPoint.interweave ?? 0,
     microsoft: dataPoint.microsoft ?? 0,
   };
 }
@@ -236,7 +241,7 @@ function validateTestCase(testCase: any, suiteIndex: number, testIndex: number) 
  * Get all server names from a benchmark report
  */
 export function getServerNames(report: BenchmarkReport): ServerName[] {
-  return ['aidbox', 'medplum', 'hapi', 'microsoft'];
+  return ['aidbox', 'medplum', 'hapi', 'interweave', 'microsoft'];
 }
 
 /**

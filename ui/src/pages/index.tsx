@@ -8,10 +8,11 @@ import { Header } from "@/components/Header";
 
 const PAGE_SIZE = 10;
 
-const SERVERS: { key: "aidbox" | "medplum" | "hapi" | "microsoft"; label: string }[] = [
+const SERVERS: { key: "aidbox" | "medplum" | "hapi" | "interweave" | "microsoft"; label: string }[] = [
   { key: "aidbox", label: "Aidbox" },
   { key: "medplum", label: "Medplum" },
   { key: "hapi", label: "HAPI" },
+  { key: "interweave", label: "Interweave" },
   { key: "microsoft", label: "MS FHIR" },
 ];
 
@@ -19,7 +20,7 @@ interface SuiteRow {
   label: string;
   unit: string; // "ms" | "rps" | ...
   lowerBetter: boolean;
-  values: { aidbox: number; medplum: number; hapi: number; microsoft: number };
+  values: { aidbox: number; medplum: number; hapi: number; interweave: number; microsoft: number };
 }
 
 interface RunSummaryData {
@@ -42,7 +43,7 @@ function formatRps(v: number): string {
 }
 
 function computeSummary(report: any): RunSummaryData {
-  const servers: ("aidbox" | "medplum" | "hapi" | "microsoft")[] = ["aidbox", "medplum", "hapi", "microsoft"];
+  const servers: ("aidbox" | "medplum" | "hapi" | "interweave" | "microsoft")[] = ["aidbox", "medplum", "hapi", "interweave", "microsoft"];
 
   // Each suite carries the real measured throughput in result.data (the "Total"
   // RPS per server) — no need to derive anything from latency.
@@ -65,6 +66,7 @@ function computeSummary(report: any): RunSummaryData {
         aidbox: total.aidbox || 0,
         medplum: total.medplum || 0,
         hapi: total.hapi || 0,
+        interweave: total.interweave || 0,
         microsoft: total.microsoft || 0,
       },
     };
@@ -275,7 +277,7 @@ export default function Home() {
                 Performance Benchmark Dashboard
               </h1>
               <p className="text-sm text-gray-600 mt-1">
-                Comparing performance metrics across FHIR servers — Aidbox, Medplum, HAPI, and Microsoft FHIR
+                Comparing performance metrics across FHIR servers — Aidbox, Medplum, HAPI, Interweave Connect, and Microsoft FHIR
               </p>
             </div>
 

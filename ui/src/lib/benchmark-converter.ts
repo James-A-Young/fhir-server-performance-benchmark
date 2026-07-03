@@ -93,6 +93,7 @@ function createBenchmarkDataPoints(groupedMetrics: Map<string, Map<string, numbe
             aidbox: 0,
             medplum: 0,
             hapi: 0,
+            interweave: 0,
             microsoft: 0
         };
 
@@ -128,6 +129,7 @@ function getTotalRPS(results: PrometheusResult[], precision: number = 0): Benchm
         aidbox: precision == 0 ? Math.round(serverTotals.get('aidbox') || 0) : parseFloat(serverTotals.get('aidbox')?.toFixed(precision) || '0'),
         medplum: precision == 0 ? Math.round(serverTotals.get('medplum') || 0) : parseFloat(serverTotals.get('medplum')?.toFixed(precision) || '0'),
         hapi: precision == 0 ? Math.round(serverTotals.get('hapi') || 0) : parseFloat(serverTotals.get('hapi')?.toFixed(precision) || '0'),
+        interweave: precision == 0 ? Math.round(serverTotals.get('interweave') || 0) : parseFloat(serverTotals.get('interweave')?.toFixed(precision) || '0'),
         microsoft: precision == 0 ? Math.round(serverTotals.get('microsoft') || 0) : parseFloat(serverTotals.get('microsoft')?.toFixed(precision) || '0')
     };
 
@@ -199,10 +201,11 @@ export function convertSourceToBenchmarkReport(
                 aidbox: 0,
                 medplum: 0,
                 hapi: 0,
+                interweave: 0,
                 microsoft: 0
             }
             sourceData.import.test_cases.data.result.forEach(result => {
-                const server = result.metric.fhirimpl as 'aidbox' | 'medplum' | 'hapi' | 'microsoft';
+                const server = result.metric.fhirimpl as 'aidbox' | 'medplum' | 'hapi' | 'interweave' | 'microsoft';
                 data[server] = Math.round(parseFloat(result.value[1]))
             })
 

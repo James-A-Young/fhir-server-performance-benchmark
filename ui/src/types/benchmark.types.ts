@@ -3,6 +3,7 @@ export interface BenchmarkDataPoint {
   aidbox: number;
   medplum: number;
   hapi: number;
+  interweave: number;
   microsoft: number;
 }
 
@@ -72,7 +73,7 @@ export interface TypedBenchmarkReport {
 }
 
 // Utility types for working with the data
-export type ServerName = 'aidbox' | 'medplum' | 'hapi' | 'microsoft';
+export type ServerName = 'aidbox' | 'medplum' | 'hapi' | 'interweave' | 'microsoft';
 
 export interface ServerPerformance {
   [key: string]: number;

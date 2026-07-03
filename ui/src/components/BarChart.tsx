@@ -16,6 +16,7 @@ const chartConfig = {
     aidbox: { label: "Aidbox", },
     medplum: { label: "Medplum", },
     hapi: { label: "Hapi", },
+    interweave: { label: "Interweave", },
     microsoft: { label: "Microsoft", }
 } satisfies ChartConfig
 

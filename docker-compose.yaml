@@ -182,6 +182,46 @@ services:
       retries: 5
 
 ## ------------------------------------------------
+## Interweave Connect
+## ------------------------------------------------
+  interweave:
+    container_name: perf-interweave
+    image: synaneticsltd/synfhir-store:linux-latest
+    pull_policy: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 24G
+    environment:
+      METRICSENABLE: "false"
+      NAMESPACE: fhir-appliance
+      NODE_ENV: production
+      SERVICEDIR: services
+      SERVICES: "**/*.service.js"
+    env_file:
+      - ./infra/interweave/config.env
+    ports:
+      - "13110:8300"
+
+  interweave-checker:
+    container_name: perf-interweave-hc
+    image: curlimages/curl
+    command: ["-c", "trap : TERM INT; sleep infinity & wait"]
+    depends_on:
+      interweave:
+        condition: service_started
+    entrypoint: /bin/sh
+    healthcheck:
+      test: curl -f http://interweave:8300/fhir/stu3/metadata
+      interval: 10s
+      start_period: 30s
+      retries: 20
+
+## ------------------------------------------------
 ## Microsoft FHIR Server (.NET) + SQL Server datastore
 ## ------------------------------------------------
 ## The Microsoft FHIR server only supports SQL Server / Cosmos DB (no Postgres),
@@ -320,6 +360,8 @@ services:
       medplum:
         condition: service_healthy
       hapi-checker:
+        condition: service_healthy
+      interweave-checker:
         condition: service_healthy
       microsoft-checker:
         condition: service_healthy
