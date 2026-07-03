@@ -169,6 +169,16 @@ export function loadInfraSnippets(): Record<string, NodeInfo> {
         fileSnippet("infra/medplum/config.json", "json", undefined, 60),
       ],
     },
+    interweave: {
+      id: "interweave",
+      title: "Interweave Connect",
+      description:
+        "Synanetics Interweave Connect (synfhir-store) running on Node.js/Moleculer with a PostgreSQL backend.",
+      snippets: [
+        compose("interweave"),
+        fileSnippet("infra/interweave/.env", "conf"),
+      ],
+    },
     microsoft: {
       id: "microsoft",
       title: "Microsoft FHIR Server",
@@ -179,7 +189,7 @@ export function loadInfraSnippets(): Record<string, NodeInfo> {
     postgres: {
       id: "postgres",
       title: "PostgreSQL 18",
-      description: "Single shared instance, separate databases per FHIR server. Tuned via postgres.conf.",
+      description: "Single shared instance, separate databases per FHIR server (Aidbox, HAPI, Medplum, Interweave). Tuned via postgres.conf.",
       snippets: [
         compose("postgres"),
         fileSnippet("infra/postgres/postgres.conf", "conf", undefined, 100),
